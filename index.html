@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sathish Mani | Wind Turbine O&amp;M Lead</title>
+<meta name="description" content="Sathish Mani – Deputy Manager, Wind Turbine Operations & Maintenance. 15+ years in renewable energy, 11.8+ years in wind O&M.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3fafc; --bg2:#e4f3f8; --card:#ffffff; --ink:#0b2236; --muted:#4f6b7d;
+  --line:#d3e6ee; --accent:#0e9fb8; --accent2:#12c2a1; --sun:#ffb454;
+  --hero1:#7fd3ee; --hero2:#d9f3fb; --hill1:#2a9d8f; --hill2:#1c7d73; --hill3:#14595a;
+  --tower:#ffffff; --shadow:0 10px 30px rgba(14,100,130,.12);
+}
+[data-theme="night"]{
+  --bg:#07131f; --bg2:#0a1b2b; --card:#0e2336; --ink:#e6f3fa; --muted:#8fb0c4;
+  --line:#173449; --accent:#3cc8e0; --accent2:#2ee6b8; --sun:#cfe3ff;
+  --hero1:#06101c; --hero2:#12304a; --hill1:#0f3a45; --hill2:#0b2c36; --hill3:#071e27;
+  --tower:#cfe3ef; --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.scrolled{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Sora';font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:500}
+.links a{opacity:.8;transition:.2s;position:relative}
+.links a:hover{opacity:1;color:var(--accent)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+.hero-text,.hero-text a.btn.ghost,nav:not(.scrolled) .logo,nav:not(.scrolled) .links a{color:var(--ink)}
+
+/* HERO */
+header.hero{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--hero1) 0%,var(--hero2) 70%);display:flex;align-items:center}
+.sun{position:absolute;right:12%;top:14%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0 35%,var(--sun) 55%,transparent 72%);opacity:.95;z-index:1;animation:pulse 6s ease-in-out infinite}
+[data-theme="night"] .sun{box-shadow:inset -22px -10px 0 0 #07131f;background:var(--sun);width:80px;height:80px;opacity:.95;filter:none;right:18%}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.cloud{position:absolute;background:#fff;border-radius:100px;opacity:.7;filter:blur(1px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:15%;top:-90%}
+.cloud::after{width:40%;height:140%;right:15%;top:-60%}
+[data-theme="night"] .cloud{opacity:.07}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(110vw)}}
+.streak{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);animation:gust linear infinite;opacity:0}
+[data-theme="night"] .streak{background:linear-gradient(90deg,transparent,rgba(120,220,255,.6),transparent)}
+@keyframes gust{0%{transform:translateX(-30vw);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(130vw);opacity:0}}
+.hills{position:absolute;bottom:0;left:0;width:100%;height:34%;pointer-events:none}
+.turbines{position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+.turb{position:absolute;bottom:0;transform-origin:bottom center}
+.turb svg{overflow:visible;display:block}
+.rotor{transform-box:view-box;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{width:100%}
+.turb svg{filter:drop-shadow(0 2px 6px rgba(10,60,90,.25))}
+.hero-grid{position:relative;z-index:5;padding:130px 0 150px;max-width:600px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 75%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;color:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800;margin:20px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:500;color:var(--ink);opacity:.85;min-height:2em}
+.role b{color:var(--accent)}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-p{margin:18px 0 30px;color:var(--ink);opacity:.8;max-width:540px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:99px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:0}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#032;box-shadow:0 8px 22px rgba(18,194,161,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(18,194,161,.5)}
+.btn.ghost{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+/* SECTIONS */
+section{padding:96px 0;position:relative}
+section.alt{background:var(--bg2)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:12px 0 38px;letter-spacing:-.01em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.about p{color:var(--muted);font-size:1.06rem}
+.about p strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.84rem;font-weight:500;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.gauge{display:grid;place-items:center;text-align:center}
+.gauge svg{width:210px;height:210px}
+.gauge .ring{transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1)}
+.gauge-label{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.gauge-label b{display:block;font-family:Sora;font-size:1.05rem;color:var(--ink)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{text-align:center;padding:30px 16px;transition:.3s}
+.stat:hover{transform:translateY(-6px)}
+.num{font-family:Sora;font-weight:800;font-size:clamp(2rem,4vw,2.9rem);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.job{position:relative;margin-bottom:26px}
+.job::before{content:"";position:absolute;left:-36px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+.job:first-child::before{background:var(--accent2);border-color:var(--accent2);animation:ping 2s infinite}
+.job .card{transition:.3s}
+.job .card:hover{transform:translateX(6px);border-color:var(--accent)}
+.job-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.job h3{font-size:1.15rem}
+.company{color:var(--accent);font-weight:600;font-size:.95rem}
+.date{font-size:.82rem;color:var(--muted);background:var(--bg2);padding:4px 12px;border-radius:99px;white-space:nowrap;font-weight:500}
+.job p{color:var(--muted);margin-top:10px;font-size:.96rem}
+.mw{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 12px;font-size:.8rem;font-weight:700;border-radius:8px;background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--accent2)}
+[data-theme="day"] .mw,:root:not([data-theme="night"]) .mw{color:#0b7d68}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill{display:flex;gap:14px;align-items:flex-start;padding:20px;transition:.3s}
+.skill:hover{transform:translateY(-6px);border-color:var(--accent)}
+.skill .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 22%,transparent));font-size:1.25rem}
+.skill h3{font-size:.98rem;font-family:Inter;font-weight:600;line-height:1.35}
+.tools{margin-top:42px}
+.tools h3{font-size:1.1rem;margin-bottom:14px}
+
+/* ACHIEVEMENTS */
+.ach{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ach .card{display:flex;gap:16px;align-items:flex-start}
+.ach .big{font-family:Sora;font-weight:800;font-size:1.6rem;color:var(--accent);flex:none;min-width:92px}
+.bars{margin-top:30px;display:grid;gap:18px}
+.bar-row small{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.bar{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.bar i.from{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+
+/* EDU */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two h3{margin-bottom:16px;font-size:1.2rem}
+.item{padding:14px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border:0}
+.item b{display:block}
+.item span{color:var(--muted);font-size:.9rem}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* CONTACT */
+.contact{text-align:center;background:linear-gradient(135deg,#0b3a52,#0e7490 60%,#12a58b);color:#fff;border-radius:28px;padding:64px 28px;position:relative;overflow:hidden}
+.contact h2{color:#fff;margin-bottom:12px}
+.contact p{opacity:.9;max-width:520px;margin:0 auto 30px}
+.contact .btn{background:#fff;color:#0b3a52}
+.contact .btn:hover{transform:translateY(-3px)}
+.contact .btns{justify-content:center}
+.contact .btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.contact .mini{position:absolute;opacity:.12;bottom:-10px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:.86rem}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .about,.two,.ach{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.3s;z-index:-1}
+  .links.open{transform:none}
+  .burger{display:block}
+  .sun{right:6%}
+  .hero .wrap{width:100%}
+.turb svg{filter:drop-shadow(0 2px 6px rgba(10,60,90,.25))}
+.hero-grid{padding-top:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-theme="day">
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#0e9fb8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 20 L20 4"/><path d="M20 20 L33.9 28"/><path d="M20 20 L6.1 28"/><path d="M20 20 L20 38" stroke-width="2" opacity=".5"/></g><circle cx="20" cy="20" r="3.5" fill="#12c2a1"/></svg>
+      Sathish<span style="color:var(--accent)">.</span>Mani
+    </a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Impact</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="toggle" id="theme" aria-label="Toggle day and night theme" title="Day / Night">🌙</button>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sun"></div>
+  <div id="sky"></div>
+  <div class="turbines" id="turbines"></div>
+  <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 Q240 60 520 140 T1000 120 T1440 150 V300 H0Z" fill="var(--hill1)" opacity=".75"/>
+    <path d="M0 200 Q300 120 640 190 T1440 170 V300 H0Z" fill="var(--hill2)"/>
+    <path d="M0 250 Q360 200 760 245 T1440 235 V300 H0Z" fill="var(--hill3)"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <span class="badge"><i class="dot"></i> Open to Wind O&amp;M leadership roles</span>
+      <h1>Sathish <span>Mani</span></h1>
+      <div class="role">Deputy Manager · <b id="typed"></b><span class="cursor"></span></div>
+      <p class="hero-p">15+ years in renewable energy and 11.8+ years keeping wind farms turning. I lead large-scale O&amp;M, drive turbine availability and turn breakdowns into lessons that stick.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Get in touch →</a>
+        <a class="btn ghost" href="#experience">View experience</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <div class="eyebrow">About me</div>
+        <h2>Powering clean energy, one turbine at a time</h2>
+        <p>I'm a renewable energy professional with <strong>15+ years of experience</strong>, including <strong>11.8+ years in Wind Energy Operations &amp; Maintenance</strong>. I've managed large-scale wind farms and led site operations, commissioning, troubleshooting and teams, always with an eye on performance.</p>
+        <p style="margin-top:14px">My expertise spans <strong>Siemens Gamesa</strong> and <strong>Suzlon</strong> turbine platforms, SCADA analysis, preventive and predictive maintenance, root cause analysis and QHSE compliance.</p>
+        <div class="chips">
+          <span class="chip">Siemens Gamesa</span><span class="chip">Suzlon</span><span class="chip">SCADA</span><span class="chip">RCA</span><span class="chip">QHSE</span><span class="chip">Team Leadership</span>
+        </div>
+      </div>
+      <div class="card gauge reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0e9fb8"/><stop offset="1" stop-color="#12c2a1"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="var(--bg2)" stroke-width="16"/>
+          <circle class="ring" id="ring" cx="100" cy="100" r="82" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="515.2" transform="rotate(-90 100 100)"/>
+          <text x="100" y="108" text-anchor="middle" font-family="Sora" font-weight="800" font-size="40" fill="var(--ink)">98%</text>
+          <text x="100" y="130" text-anchor="middle" font-family="Inter" font-size="12" fill="var(--muted)">machine availability</text>
+        </svg>
+        <div class="gauge-label"><b>Up from 78%</b>achieved through focused O&amp;M leadership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" style="padding:70px 0">
+  <div class="wrap stats">
+    <div class="card stat reveal"><div class="num" data-to="15" data-suf="+">0</div><p>Years in renewable energy</p></div>
+    <div class="card stat reveal"><div class="num" data-to="11.8" data-dec="1" data-suf="+">0</div><p>Years in wind O&amp;M</p></div>
+    <div class="card stat reveal"><div class="num" data-to="154" data-suf=" MW">0</div><p>Wind farm currently managed</p></div>
+    <div class="card stat reveal"><div class="num" data-to="5" data-suf="">0</div><p>Languages spoken</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">Career</div>
+    <h2 class="reveal">Professional experience</h2>
+    <div class="timeline">
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Deputy Manager · WTG O&amp;M Lead</h3><div class="company">Renom Energy Service Ltd</div></div><span class="date">Dec 2024 – Present</span></div>
+        <p>Managing 154MW wind farm operations, with 54MW site responsibility and technical coordination for 100MW. Leading maintenance activities, manpower planning, breakdown analysis, and material and tool management.</p>
+        <span class="mw">⚡ 154 MW</span>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Deputy Manager · Site In-charge</h3><div class="company">Suzlon Global Energy Service Ltd</div></div><span class="date">Oct 2024 – Dec 2024</span></div>
+        <p>Managed 52MW wind site operations, ensuring turbine availability, maintenance planning and technical issue resolution.</p>
+        <span class="mw">⚡ 52 MW</span>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Deputy Manager · WTG Lead</h3><div class="company">Greenko Group · Vempalli, Kadapa</div></div><span class="date">Aug 2022 – Sep 2024</span></div>
+        <p>Handled 84MW wind project operations. Responsible for turbine performance improvement, maintenance activities and team coordination.</p>
+        <span class="mw">⚡ 84 MW</span>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Deputy Manager · WTG Lead</h3><div class="company">Greenko Group · Bijapur, Karnataka</div></div><span class="date">Sep 2021 – Aug 2022</span></div>
+        <p>Managed 224MW wind site operations with a focus on reliability, safety and performance.</p>
+        <span class="mw">⚡ 224 MW</span>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Service Engineer / Site Team Leader</h3><div class="company">Siemens Gamesa Renewable Power Pvt Ltd</div></div><span class="date">Jun 2016 – Aug 2021</span></div>
+        <p>Handled Siemens Gamesa G97 and G114 turbines: commissioning, servicing, troubleshooting and major breakdown activities.</p>
+        <span class="mw">⚙ G97 · G114</span>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Shift Engineer</h3><div class="company">VIPL Thermal Power Tech Corporation</div></div><span class="date">May 2015 – May 2016</span></div>
+        <p>Performed plant operation and maintenance activities.</p>
+      </div></div>
+      <div class="job reveal"><div class="card">
+        <div class="job-top"><div><h3>Junior Engineer</h3><div class="company">Suzlon Global Service Ltd</div></div><span class="date">Feb 2014 – Apr 2015</span></div>
+        <p>Supported wind turbine service and maintenance activities, where the wind journey began.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Expertise</div>
+    <h2 class="reveal">Core competencies</h2>
+    <div class="skills">
+      <div class="card skill reveal"><div class="ic">🌬️</div><h3>Wind Turbine O&amp;M Management</h3></div>
+      <div class="card skill reveal"><div class="ic">🏗️</div><h3>Site Operations Leadership</h3></div>
+      <div class="card skill reveal"><div class="ic">🚀</div><h3>WTG Commissioning &amp; Troubleshooting</h3></div>
+      <div class="card skill reveal"><div class="ic">🔧</div><h3>Preventive, Predictive &amp; Breakdown Maintenance</h3></div>
+      <div class="card skill reveal"><div class="ic">📈</div><h3>SCADA Monitoring &amp; Performance Analysis</h3></div>
+      <div class="card skill reveal"><div class="ic">🖥️</div><h3>PLC / HMI Troubleshooting</h3></div>
+      <div class="card skill reveal"><div class="ic">🎯</div><h3>RCA, MTTR &amp; MTBF Improvement</h3></div>
+      <div class="card skill reveal"><div class="ic">🦺</div><h3>QHSE Management</h3></div>
+      <div class="card skill reveal"><div class="ic">🤝</div><h3>Vendor &amp; Contract Coordination</h3></div>
+      <div class="card skill reveal"><div class="ic">💡</div><h3>Cost Optimization Initiatives</h3></div>
+    </div>
+    <div class="tools reveal">
+      <h3>Technical toolbox</h3>
+      <div class="chips" style="margin-top:0">
+        <span class="chip">Siemens Gamesa G97 / G114</span><span class="chip">Suzlon WTG</span><span class="chip">SCADA</span><span class="chip">PLC &amp; HMI</span><span class="chip">Phoenix PLC Software</span><span class="chip">Power Curve Analysis</span><span class="chip">SAP Work Orders</span><span class="chip">DAS</span><span class="chip">OCS</span><span class="chip">Thermography</span><span class="chip">Laser Alignment</span><span class="chip">High Torque &amp; Tensioning Tools</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="eyebrow reveal">Impact</div>
+    <h2 class="reveal">Key achievements</h2>
+    <div class="ach">
+      <div class="card reveal"><div class="big">78→98%</div><div>Improved machine availability from 78% to 98%.</div></div>
+      <div class="card reveal"><div class="big">8→5%</div><div>Reduced reactive power losses from 8% to 5%.</div></div>
+      <div class="card reveal"><div class="big">Major</div><div>Executed major breakdown activities including gearbox, generator, transformer and power cable replacement.</div></div>
+      <div class="card reveal"><div class="big">In-house</div><div>Implemented in-house repair solutions and cost optimization measures.</div></div>
+    </div>
+    <div class="card bars reveal">
+      <div class="bar-row"><small><span>Machine availability</span><span>78% → 98%</span></small>
+        <div class="bar" style="margin-bottom:6px"><i class="from" data-w="78"></i></div><div class="bar"><i data-w="98"></i></div></div>
+      <div class="bar-row"><small><span>Reactive power losses (lower is better)</span><span>8% → 5%</span></small>
+        <div class="bar" style="margin-bottom:6px"><i class="from" data-w="8"></i></div><div class="bar"><i data-w="5"></i></div></div>
+      <small style="color:var(--muted);font-size:.8rem">Amber = before · Teal = after</small>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="education">
+  <div class="wrap">
+    <div class="eyebrow reveal">Learning</div>
+    <h2 class="reveal">Education &amp; certifications</h2>
+    <div class="two">
+      <div class="card reveal">
+        <h3>🎓 Education</h3>
+        <div class="item"><b>Post Diploma in Thermal Power Plant Engineering</b><span>NPTI Guwahati, Assam · 2012</span></div>
+        <div class="item"><b>Diploma in Electrical &amp; Electronics Engineering</b><span>Sri Venkatachalapathy Polytechnic College, Tamil Nadu · 2009</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>🏅 Certifications</h3>
+        <div class="item"><b>Lean Six Sigma Black Belt Course</b><span>2022</span></div>
+        <div class="item"><b>Safety training</b><span>Risk Assessment · Electrical Safety · Work at Height · First Aid · Fire Fighting</span></div>
+        <h3 style="margin-top:22px">🗣️ Languages</h3>
+        <div class="langs"><span class="chip">English</span><span class="chip">Tamil</span><span class="chip">Telugu</span><span class="chip">Kannada</span><span class="chip">Hindi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <svg class="mini" style="left:4%" width="150" height="230" viewBox="0 0 100 160" aria-hidden="true"><path d="M48 70h4l3 90H45z" fill="#fff"/><g class="rotor" style="transform-origin:50px 66px;animation-duration:14s" fill="#fff"><path d="M50 66 L47 6 L53 6Z"/><path d="M50 66 L100 100 L96 104Z"/><path d="M50 66 L0 100 L4 104Z"/></g></svg>
+      <svg class="mini" style="right:4%" width="150" height="230" viewBox="0 0 100 160" aria-hidden="true"><path d="M48 70h4l3 90H45z" fill="#fff"/><g class="rotor" style="transform-origin:50px 66px;animation-duration:10s" fill="#fff"><path d="M50 66 L47 6 L53 6Z"/><path d="M50 66 L100 100 L96 104Z"/><path d="M50 66 L0 100 L4 104Z"/></g></svg>
+      <div class="eyebrow" style="justify-content:center;color:#9ff0e0">Let's connect</div>
+      <h2>Have a wind farm that needs a steady hand?</h2>
+      <p>Whether it's improving availability, leading a site team or tackling a stubborn breakdown, I'd love to talk.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:msathishmani3@gmail.com">✉ msathishmani3@gmail.com</a>
+        <a class="btn line" href="tel:+917780104879">📞 +91 77801 04879</a>
+        <a class="btn line" href="tel:+919789438369">📞 +91 97894 38369</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Sathish Mani · Wind Turbine O&amp;M Lead · Built with a good breeze 🌬️</footer>
+
+<script>
+(function(){
+  // ---------- Build sky: clouds + wind streaks ----------
+  var sky=document.getElementById('sky');
+  for(var i=0;i<6;i++){
+    var c=document.createElement('div');c.className='cloud';
+    var w=90+Math.random()*120;
+    c.style.cssText='width:'+w+'px;height:'+(w*.22)+'px;top:'+(6+Math.random()*34)+'%;animation-duration:'+(60+Math.random()*60)+'s;animation-delay:-'+(Math.random()*90)+'s';
+    sky.appendChild(c);
+  }
+  for(var j=0;j<14;j++){
+    var s=document.createElement('div');s.className='streak';
+    s.style.cssText='width:'+(80+Math.random()*160)+'px;top:'+(12+Math.random()*60)+'%;animation-duration:'+(4+Math.random()*6)+'s;animation-delay:-'+(Math.random()*10)+'s';
+    sky.appendChild(s);
+  }
+
+  // ---------- Build turbines ----------
+  var T=document.getElementById('turbines');
+  var defs=[
+    {x:66,h:44,d:9},{x:79,h:56,d:7},{x:91,h:40,d:11},{x:57,h:26,d:12},{x:73,h:20,d:13},{x:86,h:18,d:14}
+  ];
+  defs.forEach(function(t,i){
+    var el=document.createElement('div');el.className='turb';
+    var hpx=Math.round(window.innerHeight*t.h/100);
+    el.style.left=t.x+'%';el.style.opacity=i>2?.6:1;
+    el.innerHTML='<svg width="'+(hpx*.7)+'" height="'+(hpx*1.12)+'" viewBox="0 0 100 160" style="margin-left:-'+(hpx*.35)+'px">'+
+      '<path d="M48.2 70h3.6l3.2 90H45z" fill="var(--tower)" opacity=".95"/>'+
+      '<g class="rotor" style="transform-origin:50px 66px;animation-duration:'+t.d+'s" fill="var(--tower)">'+
+      '<path d="M50 66 L47.6 4 Q50 0 52.4 4Z"/>'+
+      '<path d="M50 66 L103 96 Q103 100 99 100Z" transform="rotate(0 50 66)"/>'+
+      '<path d="M50 66 L-3 96 Q-3 100 1 100Z"/></g>'+
+      '<circle cx="50" cy="66" r="3.2" fill="var(--tower)"/></svg>';
+    T.appendChild(el);
+  });
+
+  // ---------- Typing effect ----------
+  var roles=['Wind Turbine O&M Lead','WTG Site Operations Leader','SCADA & Performance Analyst','Siemens Gamesa · Suzlon Specialist'];
+  var ri=0,ci=0,del=false,tEl=document.getElementById('typed');
+  function tick(){
+    var r=roles[ri];
+    tEl.textContent=del?r.slice(0,--ci):r.slice(0,++ci);
+    var d=del?35:75;
+    if(!del&&ci===r.length){d=1800;del=true}
+    else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=350}
+    setTimeout(tick,d);
+  }
+  tick();
+
+  // ---------- Nav ----------
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>30)},{passive:true});
+  var links=document.getElementById('links');
+  document.getElementById('burger').onclick=function(){links.classList.toggle('open')};
+  links.addEventListener('click',function(){links.classList.remove('open')});
+
+  // ---------- Theme ----------
+  var btn=document.getElementById('theme');
+  btn.onclick=function(){
+    var n=document.body.getAttribute('data-theme')==='night'?'day':'night';
+    document.body.setAttribute('data-theme',n);
+    document.documentElement.setAttribute('data-theme',n);
+    btn.textContent=n==='night'?'☀️':'🌙';
+  };
+  // apply theme vars at :root level too
+  document.documentElement.setAttribute('data-theme','day');
+
+  // ---------- Reveal + counters + bars ----------
+  function count(el){
+    var to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=null;
+    function step(t){
+      if(!t0)t0=t;var p=Math.min((t-t0)/1600,1),e=1-Math.pow(1-p,3);
+      el.textContent=(to*e).toFixed(dec)+suf;
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;el.classList.add('in');
+      el.querySelectorAll('.num').forEach(count);
+      el.querySelectorAll('.bar i').forEach(function(b){b.style.width=b.dataset.w+'%'});
+      if(el.querySelector('#ring'))document.getElementById('ring').style.strokeDashoffset=515.2*(1-.98);
+      io.unobserve(el);
+    });
+  },{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
